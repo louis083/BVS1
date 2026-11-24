@@ -3,7 +3,7 @@ typedef void (*process_entry_t)(void);
 enum lifecycle_state{ READY, RUNNING, FINISHED};
 struct process{
     #define STACK_SIZE 4096
-    process_entry_t entryfunction;
+    process_entry_t entry;
     unsigned char stack[STACK_SIZE];
     struct context context;
     enum lifecycle_state state;
